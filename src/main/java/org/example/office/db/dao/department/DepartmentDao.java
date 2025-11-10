@@ -21,6 +21,7 @@ public class DepartmentDao extends _BaseDao {
     public static void removeDepartment(Department d) {
         final String query = "DELETE FROM Department WHERE ID=?";
         Sql.createQuery(query).with(0,d.getDepartmentID()).execute();
+
     }
 
     public static List<Department> findAll() {

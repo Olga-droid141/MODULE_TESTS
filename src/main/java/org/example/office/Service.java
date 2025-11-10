@@ -19,7 +19,7 @@ public class Service {
 
 
     public void createDB() {
-       departmentRepo.createDB();//не хотела для этого отедельный класс писать
+        departmentRepo.createDB();//не хотела для этого отедельный класс писать
     }
 
     public void addDepartment(Department d) {
@@ -28,10 +28,11 @@ public class Service {
 
     public void removeDepartment(Department d) {
         departmentRepo.removeDepartment(d);
+        employeeRepo.findAllEmployees(d).forEach(e -> employeeRepo.removeEmploy(e));
     }
 
     public void addEmployee(Employee empl) {
-       employeeRepo.addEmployee(empl);
+        employeeRepo.addEmployee(empl);
     }
 
     public void removeEmployee(Employee empl) {

@@ -5,7 +5,7 @@ import java.util.Objects;
 public class Employee {
     private int employeeId;
     private String name;
-    private int departmentId;
+    private Integer departmentId;
 
     public Employee(int employeeId, String name, int departmentId) {
         this.employeeId = employeeId;
@@ -13,7 +13,7 @@ public class Employee {
         this.departmentId = departmentId;
     }
 
-    public int getDepartmentId() {
+    public Integer getDepartmentId() {
         return departmentId;
     }
 

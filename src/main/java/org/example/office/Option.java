@@ -1,7 +1,6 @@
 package org.example.office;
 
 import org.example.office.db.dao.department.DepartmentRepo;
-import org.example.office.db.dao.employee.EmployeeDao;
 import org.example.office.db.dao.employee.EmployeeRepo;
 import org.example.office.entity.Department;
 import org.example.office.entity.Employee;
