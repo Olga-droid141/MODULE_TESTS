@@ -1,9 +1,11 @@
 package org.example.office;
 
-import org.example.office.repos.Department;
-import org.example.office.repos.Employee;
+import org.example.office.db.dao.department.DepartmentRepo;
+import org.example.office.db.dao.employee.EmployeeRepo;
+import org.example.office.entity.Department;
+import org.example.office.entity.Employee;
 
-import java.sql.*;
+import java.util.List;
 import java.util.Scanner;
 
 public enum Option {
@@ -19,7 +21,7 @@ public enum Option {
             String name = sc.next();
             System.out.println("Введите id отдела:");
             int depid = sc.nextInt();
-            Service.addEmployee(new Employee(id, name, depid));
+            serv.addEmployee(new Employee(id, name, depid));
         }
     },
     DeleteEmployee {
@@ -30,7 +32,7 @@ public enum Option {
         void action() {
             System.out.println("Введите его id:");
             int id = sc.nextInt();
-            Service.removeEmployee(new Employee(id, "", 0));
+            serv.removeEmployee(new Employee(id, "", 0));
         }
     },
     AddDepartment {
@@ -43,7 +45,7 @@ public enum Option {
             int id = sc.nextInt();
             System.out.println("Введите его название:");
             String name = sc.next();
-            Service.addDepartment(new Department(id, name));
+            serv.addDepartment(new Department(id, name));
         }
     },
     DeleteDepartment {
@@ -54,7 +56,7 @@ public enum Option {
         void action() {
             System.out.println("Введите его id:");
             int id = sc.nextInt();
-            Service.removeDepartment(new Department(id, ""));
+            serv.removeDepartment(new Department(id, ""));
         }
     },
     CLEAR_DB {
@@ -63,7 +65,7 @@ public enum Option {
         }
 
         void action() {
-            Service.createDB();
+            serv.createDB();
         }
 
     },
@@ -73,24 +75,10 @@ public enum Option {
         }
 
         void action() {
-            try (Connection con = DriverManager.getConnection("jdbc:h2:.\\Office")) {
-                PreparedStatement stm = con.prepareStatement(
-                        "Select ID, NAME as txt from Department where name like ?",
-                        ResultSet.TYPE_SCROLL_INSENSITIVE,
-                        ResultSet.CONCUR_UPDATABLE
-                );
-                String str = "A%";
-                //ResultSet rs= stm.executeQuery("Select ID, NAME as txt from Department");
-                stm.setString(1, str);
-                ResultSet rs = stm.executeQuery();
+            System.out.println("------------------------------------");
+            List<Department> departments = serv.getAllDepartments();
+            departments.forEach(d -> System.out.println(d.getDepartmentID() + "\t" + d.getName()));
                 System.out.println("------------------------------------");
-                while (rs.next()) {
-                    System.out.println(rs.getInt("ID") + "\t" + rs.getString("name"));
-                }
-                System.out.println("------------------------------------");
-            } catch (SQLException e) {
-                System.out.println(e);
-            }
         }
     },
     PRINT_EMPLOYEES {
@@ -99,19 +87,10 @@ public enum Option {
         }
 
         void action() {
-            try (Connection con = DriverManager.getConnection("jdbc:h2:.\\Office")) {
-                Statement stm = con.createStatement();
-                ResultSet rs = stm.executeQuery("Select Employee.ID, Employee.Name,Department.Name as DepName from Employee join Department on Employee.DepartmentID=Department.ID");
-                //ResultSet rs= stm.executeQuery("Select Employee.ID, Employee.Name,Employee.DepartmentID as DepName from Employee");
                 System.out.println("------------------------------------");
-                ResultSetMetaData metaData = rs.getMetaData();
-                while (rs.next()) {
-                    System.out.println(rs.getInt("ID") + "\t" + rs.getString("NAME") + "\t" + rs.getString("DepName"));
-                }
+                List<Employee> employees = serv.getAllEmployee();
+                employees.forEach(e-> System.out.println(e.getEmployeeId()+ "\t"+ e.getName() +"\t" + e.getDepartmentId()));
                 System.out.println("------------------------------------");
-            } catch (SQLException e) {
-                System.out.println(e);
-            }
         }
     },
     EXIT {
@@ -130,4 +109,6 @@ public enum Option {
     abstract String getText();
 
     abstract void action();
+
+    Service serv = new Service(new DepartmentRepo(), new EmployeeRepo());
 }

@@ -1,4 +1,4 @@
-package org.example.office.repos;
+package org.example.office.entity;
 
 import java.util.Objects;
 
@@ -10,7 +10,6 @@ public class Department {
         this.departmentID = departmentID;
         this.name = name;
     }
-
 
     public int getDepartmentID() {
         return departmentID;
@@ -58,5 +57,4 @@ public class Department {
     public String toString() {
         return "Department{" + "departmentID=" + departmentID + ", name=" + name + '}';
     }
-
 }
