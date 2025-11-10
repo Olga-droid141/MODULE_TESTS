@@ -1,4 +1,4 @@
-package org.example.office.repos;
+package org.example.office.entity;
 
 import java.util.Objects;
 
@@ -74,6 +74,5 @@ public class Employee {
     public String toString() {
         return "Employee{" + "employeeId=" + employeeId + ", name=" + name + ", departmentId=" + departmentId + '}';
     }
-
 
 }
