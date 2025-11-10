@@ -1,0 +1,6 @@
+#FileLock
+#Mon Nov 10 15:59:44 MSK 2025
+hostName=localhost
+id=19a6dd9d8ab5010f4fbc1c178fbad3da9fe6a83525d
+method=file
+server=localhost\:50580
